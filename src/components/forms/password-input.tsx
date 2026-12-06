@@ -18,5 +18,5 @@ export function PasswordInput(props: React.ComponentProps<'input'>) {
         {visible ? <EyeOff size={18} /> : <Eye size={18} />}
       </button>
     </div>
-  );
+  )
 }
