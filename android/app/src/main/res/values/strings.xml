@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RemoteSaaS</string>
+    <string name="title_activity_main">RemoteSaaS</string>
+    <string name="package_name">io.remotesaas.recruitment</string>
+    <string name="custom_url_scheme">io.remotesaas.recruitment</string>
+</resources>

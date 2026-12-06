@@ -1,0 +1,135 @@
+export const editorSections = [
+  {
+    id: 'basic',
+    label: 'Basic information',
+    description: 'Introduce the company and its legal identity.',
+    company: ['name', 'website', 'industry', 'country'],
+    details: [
+      'legalName',
+      'tagline',
+      'secondaryIndustries',
+      'type',
+      'ownershipType',
+      'size',
+      'employeeCount',
+      'foundedYear',
+    ],
+  },
+  {
+    id: 'branding',
+    label: 'Logo, cover & gallery',
+    description: 'Build your company’s visual identity.',
+    company: [],
+    details: [],
+  },
+  {
+    id: 'about',
+    label: 'About the company',
+    description:
+      'Tell candidates what you do. Plain text and Markdown are supported; raw HTML is never rendered.',
+    company: ['description'],
+    details: ['about'],
+  },
+  {
+    id: 'products',
+    label: 'Products & services',
+    description: 'Add, reorder and choose which products or services are public.',
+    company: [],
+    details: ['productsServices'],
+  },
+  {
+    id: 'technologies',
+    label: 'Technology stack',
+    description: 'Choose existing technologies from the shared skills catalogue.',
+    company: [],
+    details: ['technologyIds'],
+  },
+  {
+    id: 'locations',
+    label: 'Office locations',
+    description:
+      'Choose one primary headquarters. Remote locations do not require a street address.',
+    company: [],
+    details: ['locations'],
+  },
+  {
+    id: 'contact',
+    label: 'Contact & social links',
+    description: 'Public contact details are optional. Choose visibility explicitly.',
+    company: [],
+    details: ['email', 'phone', 'careersUrl', 'contacts'],
+  },
+  {
+    id: 'culture',
+    label: 'Company culture',
+    description: 'Describe the team environment in your own words.',
+    company: [],
+    details: ['culture'],
+  },
+  {
+    id: 'benefits',
+    label: 'Benefits & perks',
+    description: 'Select benefits you actually provide, or declare no additional benefits.',
+    company: [],
+    details: ['benefits'],
+  },
+  {
+    id: 'policies',
+    label: 'Work policies',
+    description: 'Set expectations for working hours and company policies.',
+    company: [],
+    details: ['policies'],
+  },
+  {
+    id: 'hiring',
+    label: 'Hiring preferences',
+    description: 'Defaults for future hiring. These settings do not change existing jobs.',
+    company: [],
+    details: [
+      'workModes',
+      'worldwide',
+      'countries',
+      'timezones',
+      'employmentTypes',
+      'currencies',
+      'hiring',
+    ],
+  },
+  {
+    id: 'process',
+    label: 'Recruitment process',
+    description:
+      'Custom stage labels map to existing application statuses. Interview defaults do not change scheduled interviews.',
+    company: [],
+    details: ['recruitmentProcess'],
+  },
+  {
+    id: 'visibility',
+    label: 'Public visibility',
+    description:
+      'Choose whether the profile is public. Publication also requires company verification.',
+    company: [],
+    details: ['visibility', 'publicSections'],
+  },
+] as const;
+export function fieldLabel(key: string) {
+  const labels: Record<string, string> = {
+    size: 'Company size',
+    type: 'Company type',
+    email: 'Official email',
+    phone: 'Contact phone',
+    technologyIds: 'Technologies',
+    ids: 'Benefits',
+    public: 'Show publicly',
+    country: 'Country code (ISO 2 letters)',
+    countries: 'Countries (ISO 2 letters)',
+    currencies: 'Currencies (ISO 3 letters)',
+    timezone: 'IANA timezone',
+    timezones: 'IANA timezones',
+    imageId: 'Gallery image',
+    recruitmentDays: 'Typical hiring duration (days)',
+    deadlineDays: 'Default application deadline (days)',
+    interviewDuration: 'Default interview duration (minutes)',
+  };
+  return labels[key] ?? key.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+}

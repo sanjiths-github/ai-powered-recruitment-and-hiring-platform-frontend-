@@ -1,0 +1,9 @@
+.next
+node_modules
+package-lock.json
+coverage
+next-env.d.ts
+
+.mobile-tools/
+android/
+native-shell/

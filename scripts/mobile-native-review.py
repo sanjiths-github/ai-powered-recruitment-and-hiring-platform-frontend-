@@ -1,0 +1,15 @@
+from pathlib import Path
+p = Path('eslint.config.mjs')
+s = p.read_text(encoding='utf-8')
+s = s.replace("globalIgnores([", "globalIgnores(['.mobile-tools/**', 'android/**', 'native-shell/**', ")
+p.write_text(s, encoding='utf-8')
+p = Path('.prettierignore')
+s = p.read_text(encoding='utf-8') if p.exists() else ''
+p.write_text(s + '\n.mobile-tools/\nandroid/\nnative-shell/\n', encoding='utf-8')
+p = Path('src/app/mobile/page.tsx')
+s = p.read_text(encoding='utf-8')
+s = s.replace("import Link from 'next/link';", "import Link from 'next/link';\nimport { useRouter } from 'next/navigation';")
+s = s.replace('const native = useNativeApp(),', 'const router = useRouter(), native = useNativeApp(),')
+s = s.replace("window.location.assign('/login')", "router.push('/login')")
+s = s.replace('<div className="mobile-more-links">', '<div className="mobile-more-links"><Link className="company-card" href="/mobile/notifications">Notifications</Link>')
+p.write_text(s, encoding='utf-8')

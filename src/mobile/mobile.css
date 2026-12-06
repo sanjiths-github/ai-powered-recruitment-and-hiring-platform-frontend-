@@ -1,0 +1,263 @@
+/* Native-only enhancements preserve the existing browser layouts and design tokens. */
+.mobile-native {
+  scroll-padding-top: env(safe-area-inset-top);
+  overscroll-behavior-y: none;
+}
+.mobile-native body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: #0d0f12;
+  color: #f5f5f5;
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 18px #0002;
+}
+.mobile-bottom-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 48px;
+  font-size: 11px;
+  min-width: 0;
+}
+.mobile-bottom-nav a[aria-current='page'] {
+  color: #c3fa42;
+  background: #202619;
+  border-radius: 10px;
+}
+.mobile-offline {
+  position: fixed;
+  top: env(safe-area-inset-top);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: #fef0c2;
+  padding: 10px 16px;
+  color: #543b04;
+  font-size: 14px;
+}
+.mobile-more {
+  max-width: 900px;
+  margin: auto;
+  min-height: 100svh;
+  padding: 24px 16px;
+}
+.mobile-more h1 {
+  font-size: 28px;
+  font-weight: 700;
+}
+.mobile-more-links {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.mobile-more-links a,
+.mobile-more section {
+  padding: 20px;
+}
+.mobile-more button {
+  margin: 8px 8px 8px 0;
+}
+.mobile-native input,
+.mobile-native select,
+.mobile-native textarea {
+  font-size: 16px !important;
+}
+.mobile-native button,
+.mobile-native input[type='file'] {
+  min-height: 44px;
+}
+.mobile-native .company-page {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mobile-native .dialog-content {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 40px - env(safe-area-inset-top));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.mobile-native .private-messages {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mobile-native .private-message.mine {
+  margin-left: 4%;
+}
+.mobile-native iframe {
+  max-width: 100%;
+}
+.mobile-native table {
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  .mobile-native .interview-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-native .private-toolbar {
+    align-items: stretch;
+  }
+  .mobile-native .private-toolbar > button {
+    flex-wrap: wrap;
+  }
+  .mobile-native .identity-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-native .company-page {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+.mobile-native.native-keyboard .mobile-bottom-nav {
+  display: none;
+}
+.mobile-native.native-keyboard body {
+  padding-bottom: 0;
+}
+
+/* Keep intrinsic table and form widths inside their own scroll containers. */
+.mobile-native .workspace,
+.mobile-native .workspace-body,
+.mobile-native .company-page,
+.mobile-native .company-card,
+.mobile-native .company-overview-grid > *,
+.mobile-native .company-bottom-grid > *,
+.mobile-native .private-messages > * {
+  min-width: 0;
+}
+.mobile-native .company-table-wrap {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.mobile-native .sr-only {
+  contain: strict;
+}
+.mobile-native .mobile-bottom-nav {
+  width: 100%;
+}
+.mobile-native .mobile-bottom-nav a {
+  padding: 4px 0;
+  line-height: 1.25;
+}
+.mobile-native .mobile-sidebar {
+  width: min(300px, calc(100% - 32px));
+  height: 100dvh;
+  overflow-y: auto;
+}
+.mobile-native :is(.dialog-content, .company-dialog) {
+  padding: 22px 18px;
+  scroll-padding-block: 18px;
+}
+.mobile-native :is(.company-form-actions, .job-form-footer, .private-toolbar) {
+  flex-wrap: wrap;
+}
+.mobile-native :is(.company-form-fields, .identity-fields) > * {
+  min-width: 0;
+}
+.mobile-native input[type='file'] {
+  max-width: 100%;
+}
+.mobile-native :is(.company-card, .private-thread, .interview-detail) :is(p, a, dd) {
+  overflow-wrap: anywhere;
+}
+.mobile-interview-search {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin-bottom: 18px;
+}
+
+/* Phone headers keep navigation, search and primary actions reachable on one row. */
+@media (max-width: 650px) {
+  .mobile-native .workspace-header {
+    min-height: 60px;
+    height: auto;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .mobile-native .header-start {
+    min-width: 0;
+    flex: 1;
+  }
+  .mobile-native .breadcrumb {
+    min-width: 0;
+  }
+  .mobile-native .breadcrumb strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-native .header-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .mobile-native .global-search-trigger {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mobile-native .global-search-trigger :is(span, kbd) {
+    display: none;
+  }
+  .mobile-native .header-actions > .icon-button {
+    width: 44px;
+    flex-shrink: 0;
+  }
+  .mobile-native .post-job-button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .mobile-native .post-job-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mobile-native .company-summary-top {
+    flex-wrap: wrap;
+  }
+  .mobile-native .company-summary-top > div {
+    flex: 1;
+    min-width: 120px;
+  }
+  .mobile-native .company-summary-top > .button {
+    margin-left: 0;
+  }
+  .mobile-native .company-quick {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-native .interview-list-panel {
+    min-width: 0;
+  }
+  .mobile-native .private-thread {
+    padding: 16px;
+  }
+  .mobile-native .private-toolbar > :is(select, input, .button) {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .mobile-native .mobile-more-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

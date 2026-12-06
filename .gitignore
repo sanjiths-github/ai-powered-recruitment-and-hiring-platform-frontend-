@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.qa/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local mobile tooling and device configuration
+.mobile-tools/
+mobile.local.json
+android/local.properties
+
+# Local caches and generated metadata
+*.tsbuildinfo
+*.log
+.DS_Store
